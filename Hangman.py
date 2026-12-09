@@ -13,9 +13,9 @@ def extract_words(filename, output_file):
             for line in reader:
                 word = ""
                 for letter in line:
-                    if letter == "(":
+                    if letter == "(" or letter == " ":
                         break
-                    if letter.isalpha() or letter == " ":
+                    if letter.isalpha():
                         word += letter.upper()
                 word += "\n"
                 legal_words.append(word)
@@ -36,4 +36,4 @@ def get_secret_word():
             if secret_word.isalpha() and secret_word in read:
                 return secret_word.upper() 
 
-get_secret_word()
+extract_words("English_wordlist.csv", "legal_words.txt")
