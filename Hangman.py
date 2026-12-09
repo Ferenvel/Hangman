@@ -1,11 +1,11 @@
-def display_word(word: str, guessed_letters: list):
+def display_word(word: str, correct_guesses=[]):
     for letter in word:
-        if letter in guessed_letters:
+        if letter in correct_guesses:
             print(f"{letter.upper()} ", newline="")
         else:
             print(f"_ ", newline="")
 
-def extract_words(filename, output_file):
+def extract_words(filename, output_file=None, should_output=False):
     try:
         legal_words = []
         with open(filename, "r") as f:
@@ -20,21 +20,22 @@ def extract_words(filename, output_file):
                 word += "\n"
                 legal_words.append(word)
 
-        with open(output_file, "w") as o:
-            for line in legal_words:
-                o.writelines(line)
+        if should_output:
+            with open(output_file, "w") as o:
+                for line in legal_words:
+                    o.writelines(line)
+        
+        return legal_words
 
     except FileNotFoundError:
         print(f"Error: {filename} does not exist.")
         return -1
 
-def get_secret_word(): 
+def get_secret_word(word_list): 
     while True: 
         secret_word = input("Enter secret word: ") 
-        with open("legal_words.txt", "r") as f: 
-            read = f.read()
-            if secret_word.isalpha() and secret_word in read:
-                return secret_word.upper() 
+        if secret_word.isalpha() and secret_word in word_list:
+            return secret_word.upper() 
 
 def get_guess():
     while True:
@@ -43,7 +44,9 @@ def get_guess():
             if len(guess) == 1:
                 return guess
 
-def guesses(guess):
+def main(rounds=7):
+    word_list = extract_words("legal_words.txt")
+    secret_word = get_secret_word(word_list)
 
-
-get_secret_word()
+    display_word(secret_word)
+    
