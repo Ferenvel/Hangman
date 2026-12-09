@@ -43,7 +43,16 @@ def get_guess():
             if len(guess) == 1:
                 return guess
 
-def guesses(guess):
+def guesses(secret_word, guess,wrong_guesses=[], correct_guesses=[], wrong_count=0):    
+    if guess in secret_word:
+        correct_guesses.append(guess)
+    else:
+        wrong_count += 1
+        wrong_guesses.append(guess)
+    return ({"Wrong": wrong_guesses, "Correct": correct_guesses}, wrong_count)
+
+
+
 
 
 get_secret_word()
