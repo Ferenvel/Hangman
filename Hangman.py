@@ -36,11 +36,14 @@ def get_secret_word():
             if secret_word.isalpha() and secret_word in read:
                 return secret_word.upper() 
 
-def get_guess(secret_word):
-    wrong_guessed = []
-    correct_guessed = []
+def get_guess():
     while True:
         guess = input("Enter your guess: ")
         if guess.isalpha():
             if len(guess) == 1:
-                wrong_guessed.append(guess)
+                return guess
+
+def guesses(guess):
+
+
+get_secret_word()
