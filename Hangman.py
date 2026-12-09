@@ -26,3 +26,13 @@ def extract_words(filename, output_file):
     except FileNotFoundError:
         print(f"Error: {filename} does not exist.")
         return -1
+
+def get_secret_word(): 
+    while True: 
+        secret_word = input("Enter secret word: ") 
+        with open("legal_words.txt", "r") as f: 
+            read = f.read()
+            if secret_word.isalpha() and secret_word in read:
+                return secret_word.upper() 
+
+get_secret_word()
