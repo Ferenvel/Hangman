@@ -37,12 +37,19 @@ def get_secret_word(word_list):
         if secret_word.isalpha() and secret_word in word_list:
             return secret_word.upper() 
 
-def get_guess():
+def get_guess(wrong_guesses, correct_guesses):
     while True:
         guess = input("Enter your guess: ")
         if guess.isalpha():
             if len(guess) == 1:
-                return guess
+                if guess not in wrong_guesses and guess not in correct_guesses:
+                    return guess.upper()
+                else:
+                    print("Guess already guessed.")
+            else:
+                print("Guess has to be one(1) letter.")
+        else:
+            print("Guess has to be a letter in the alphabet.")
 
 def guesses(secret_word, guess,wrong_guesses=[], correct_guesses=[], wrong_count=0):    
     if guess in secret_word:
