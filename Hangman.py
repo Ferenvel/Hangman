@@ -44,6 +44,16 @@ def get_guess():
             if len(guess) == 1:
                 return guess
 
+def guesses(secret_word, guess,wrong_guesses=[], correct_guesses=[], wrong_count=0):    
+    if guess in secret_word:
+        correct_guesses.append(guess)
+    else:
+        wrong_count += 1
+        wrong_guesses.append(guess)
+    return ({"Wrong": wrong_guesses, "Correct": correct_guesses}, wrong_count)
+
+
+
 def main(rounds=7):
     word_list = extract_words("legal_words.txt")
     secret_word = get_secret_word(word_list)
