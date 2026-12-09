@@ -21,7 +21,8 @@ def extract_words(filename, output_file):
                 legal_words.append(word)
 
         with open(output_file, "w") as o:
-            pass
+            for line in legal_words:
+                o.writelines(line)
 
     except FileNotFoundError:
         print(f"Error: {filename} does not exist.")
