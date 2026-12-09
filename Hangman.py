@@ -1,0 +1,28 @@
+def display_word(word: str, guessed_letters: list):
+    for letter in word:
+        if letter in guessed_letters:
+            print(f"{letter.upper()} ", newline="")
+        else:
+            print(f"_ ", newline="")
+
+def extract_words(filename, output_file):
+    try:
+        legal_words = []
+        with open(filename, "r") as f:
+            reader = f.readlines()
+            for line in reader:
+                word = ""
+                for letter in line:
+                    if letter == "(":
+                        break
+                    if letter.isalpha() or letter == " ":
+                        word += letter.upper()
+                word += "\n"
+                legal_words.append(word)
+
+        with open(output_file, "w") as o:
+            pass
+
+    except FileNotFoundError:
+        print(f"Error: {filename} does not exist.")
+        return -1
