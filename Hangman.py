@@ -21,8 +21,7 @@ def extract_words(filename, output_file):
                 legal_words.append(word)
 
         with open(output_file, "w") as o:
-            for line in legal_words:
-                o.writelines(line)
+            pass
 
     except FileNotFoundError:
         print(f"Error: {filename} does not exist.")
@@ -35,5 +34,14 @@ def get_secret_word():
             read = f.read()
             if secret_word.isalpha() and secret_word in read:
                 return secret_word.upper() 
+
+def get_guess(secret_word):
+    wrong_guessed = []
+    correct_guessed = []
+    while True:
+        guess = input("Enter your guess: ")
+        if guess.isalpha():
+            if len(guess) == 1:
+                wrong_guessed.append(guess)
 
 get_secret_word()
