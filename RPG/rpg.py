@@ -5,7 +5,7 @@ def enemy_decision():
     return random.randint(1,2)
 
 def get_enemy():
-    enemies = (entities.slime, entities.
+    enemies = (entities.slime, entities.goblin)
     return random.choice(enemies)
 
 def divider():
