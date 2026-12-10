@@ -25,7 +25,7 @@ def display_board(wrong_count):
         print("|          |")
         print("|")
         print("===")
-     elif wrong_count == 3:
+    elif wrong_count == 3:
         print("=============")
         print("|          |")
         print("|          O")
@@ -39,7 +39,7 @@ def display_board(wrong_count):
         print("|          O")
         print("|          |")
         print("|          |")
-        print("|         / \ ")
+        print("|         / \\ ")
         print("===")
     elif wrong_count == 5:
         print("=============")
@@ -47,15 +47,15 @@ def display_board(wrong_count):
         print("|          O")
         print("|         /|")
         print("|          |")
-        print("|         / \ ")
+        print("|         / \\ ")
         print("===")
     elif wrong_count == 6:
         print("=============")
         print("|          |")
         print("|          O")
-        print("|         /|\ ")
+        print("|         /|\\ ")
         print("|          |")
-        print("|         / \ ")
+        print("|         / \\ ")
         print("===")
     elif wrong_count > 6:
         print("=============")
