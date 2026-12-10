@@ -52,3 +52,14 @@ class Slime(name="Slime", lvl=1, health= 10, dmg= 3, defense= 3, speed= 5):
         self.dmg = dmg
         self.defense = defense
         self.speed = speed
+
+slime= Monster(name="Slime", lvl=1, health= 10, dmg= 3, defense= 3, speed= 5)
+
+class Potion:
+    def __init__(self, name, effect, power, uses):
+        self.name = name
+        self.effect= effect
+        self.power= power
+        self.uses= uses
+
+health_pot= Potion("Health Potion", "health", 5, 1)
