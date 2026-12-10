@@ -51,7 +51,7 @@ class Monster:
         self.name = name
         self.lvl = lvl
         self.health = health
-        self.dmg = dmg
+        self.damage = dmg
         self.defense = defense
         self.speed = speed
 
