@@ -1,8 +1,9 @@
 class Player:
 
-    def __init__(self, name, lvl, health, max_mana, magic_dmg, defense,speed):
+    def __init__(self, name, lvl, exp, health, max_mana, magic_dmg, defense,speed):
         self.name = name
         self.lvl = lvl
+        self.exp = exp
         self.health = health
         self.max_mana = max_mana
         self.mana = max_mana
@@ -48,9 +49,10 @@ player = Player(name = "", lvl=1, health=100, max_mana=10, magic_dmg=15, defense
 
 class Monster:
 
-    def __init__(self, name, lvl, health, dmg, defense, speed):
+    def __init__(self, name, lvl, exp, health, dmg, defense, speed):
         self.name = name
         self.lvl = lvl
+        self.exp = exp
         self.health = health
         self.max_health = health
         self.damage = dmg
