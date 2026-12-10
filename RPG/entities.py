@@ -78,17 +78,23 @@ class Potion:
         self.power= power
         self.uses= uses
 
-    def potion_used (effect,power):
-        if effect == "health":
-            player.health += power
-        elif effect == "strength":
-            player.damage += power
-        elif effect == "defense":
-            player.defense += power
-        elif effect == "speed":
-            player.speed += power
+    def potion_used (self):
+        if self.uses <=0:
+            print (f"Sorry, you don't have enough of {self.name}")
+            return
+
+        if self.effect == "health":
+            player.health += self.power
+        elif self.effect == "strength":
+            player.damage += self.power
+        elif self.effect == "defense":
+            player.defense += self.power
+        elif self.effect == "speed":
+            player.speed += self.power
+            
+        self.uses -= 1
 
 health_pot= Potion("Health Potion", "health", 5, 1)
-strength_pot= Potion("Strength Potion", "strenght",5,1)
+strength_pot= Potion("Strength Potion", "strength",5,1)
 defense_pot= Potion("Defense Potion", "defense",5,1)
 speed_pot= Potion("Speed Potion", "speed",5,1)
