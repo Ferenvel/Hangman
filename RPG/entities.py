@@ -68,7 +68,7 @@ class Monster:
         self.attack += 1
 
 
-slime=  Monster("Slime", 1, 10, 3, 3, 5)
+slime=  Monster(name="Slime", lvl=1, health=30, dmg=15, defense=3, speed=5)
 
 
 class Potion:
@@ -80,5 +80,15 @@ class Potion:
 
     def potion_used (effect,power):
         if effect == "health":
-        
+            player.health += power
+        elif effect == "strength":
+            player.damage += power
+        elif effect == "defense":
+            player.defense += power
+        elif effect == "speed":
+            player.speed += power
+
 health_pot= Potion("Health Potion", "health", 5, 1)
+strength_pot= Potion("Strength Potion", "strenght",5,1)
+defense_pot= Potion("Defense Potion", "defense",5,1)
+speed_pot= Potion("Speed Potion", "speed",5,1)
