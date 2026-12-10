@@ -51,7 +51,7 @@ class Monster:
         self.name = name
         self.lvl = lvl
         self.health = health
-        self.dmg = dmg
+        self.damage = dmg
         self.defense = defense
         self.speed = speed
 
@@ -67,7 +67,9 @@ class Monster:
     def increase_attack(self):
         self.attack += 1
 
-slime=  Monster(name="Slime", lvl=1, health= 10, dmg= 3, defense= 3, speed= 5)
+
+slime=  Monster("Slime", 1, 10, 3, 3, 5)
+
 
 class Potion:
     def __init__(self, name, effect, power, uses):
@@ -76,4 +78,7 @@ class Potion:
         self.power= power
         self.uses= uses
 
+    def potion_used (effect,power):
+        if effect == "health":
+        
 health_pot= Potion("Health Potion", "health", 5, 1)
