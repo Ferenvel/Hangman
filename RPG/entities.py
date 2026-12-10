@@ -19,7 +19,9 @@ class Player:
                 entity.health -= (self.damage - entity.defense)
 
     def increase_defense(self):
-        self.defense += 2
+        if self.mana > 0:
+            self.mana -= 1
+            self.defense += 2
 
     def increase_attack(self):
         self.damage += 1
