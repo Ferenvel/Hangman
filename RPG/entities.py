@@ -43,8 +43,7 @@ class Player(name="", lvl=1, health=100, max_mana=10, magic_dmg=15, defense=5, s
             print(f"{item} not in {self.name}'s inventory")
             return -1
 
-class Monster(name="Slime", lvl=1, health= 10, dmg= 3, defense= 3, speed= 5):
-    
+class Monster:
     def __init__(self, name, lvl, health, dmg, defense, speed):
         self.name = name
         self.lvl = lvl
@@ -52,6 +51,8 @@ class Monster(name="Slime", lvl=1, health= 10, dmg= 3, defense= 3, speed= 5):
         self.dmg = dmg
         self.defense = defense
         self.speed = speed
+
+    slime=  Monster(name="Slime", lvl=1, health= 10, dmg= 3, defense= 3, speed= 5)
 
     def attack(self, entity):
         if (self.damage - entity.defense) > 0:
