@@ -103,7 +103,11 @@ def main():
         if player.health <= 0:
             print("GAME OVER!")
             break
+        elif player.mana <= 0:
+            print("GAME OVER! You ran out of Mana!")
+            break
         round(pname, player, enemy, log)
+        print(f"{pname}'s Mana: {player.mana}")
         if enemy.health <= 0:
             print("ENEMY DEFEATED - YOU WIN!")
             break
