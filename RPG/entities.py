@@ -42,3 +42,13 @@ class Player(name="", lvl=1, health=100, max_mana=10, magic_dmg=15, defense=5, s
         else:
             print(f"{item} not in {self.name}'s inventory")
             return -1
+
+class Slime(name="Slime", lvl=1, health= 10, dmg= 3, defense= 3, speed= 5):
+
+    def __init__(self, name, lvl, health, dmg, defense, speed):
+        self.name = name
+        self.lvl = lvl
+        self.health = health
+        self.dmg = dmg
+        self.defense = defense
+        self.speed = speed
