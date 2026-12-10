@@ -1,3 +1,5 @@
+from display_board import display_board
+
 def display_word(word: str, correct_guesses=[]):
     for letter in word:
         if letter in correct_guesses:
@@ -35,7 +37,9 @@ def get_secret_word(word_list):
     while True: 
         secret_word = input("Enter secret word: ") 
         if secret_word.isalpha() and secret_word in word_list:
-            return secret_word.upper() 
+            return secret_word.upper()
+        else:
+            print("Invalid secret word.")
 
 def get_guess(wrong_guesses, correct_guesses):
     while True:
@@ -61,9 +65,10 @@ def guesses(secret_word, guess,wrong_guesses=[], correct_guesses=[], wrong_count
 
 
 
-def main(rounds=7):
+def main(rounds=7,):
     word_list = extract_words("legal_words.txt")
     secret_word = get_secret_word(word_list)
+    display_board(count)
 
     display_word(secret_word)
     
