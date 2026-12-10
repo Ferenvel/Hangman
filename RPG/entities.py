@@ -42,8 +42,9 @@ class Player:
         else:
             print(f"{item} not in {self.name}'s inventory")
             return -1
-        
+                
 player = Player(name = "", lvl=1, health=100, max_mana=10, magic_dmg=15, defense=5, speed=7)
+
 
 class Monster:
 
@@ -54,9 +55,7 @@ class Monster:
         self.max_health = health
         self.damage = dmg
         self.defense = defense
-        self.speed = speed
-
-    
+        self.speed = speed    
 
     def attack(self, entity):
         if (self.damage - entity.defense) > 0:
@@ -68,13 +67,13 @@ class Monster:
     def increase_attack(self):
         self.damage += 1
 
-
 slime=  Monster(name="Slime", lvl=1, health=30, dmg=15, defense=3, speed=5)
 goblin=  Monster(name="Goblin", lvl=5, health=50, dmg=25, defense=10, speed=10)
 slime=  Monster("Slime", 1, 30, 15, 3, 5)
 
 
 class Potion:
+
     def __init__(self, name, effect, power, uses):
         self.name = name
         self.effect= effect
@@ -101,6 +100,7 @@ health_pot= Potion("Health Potion", "health", 35, 1)
 strength_pot= Potion("Strength Potion", "strength",10,1)
 defense_pot= Potion("Defense Potion", "defense",10,1)
 speed_pot= Potion("Speed Potion", "speed",10,1)
+
 
 class Armor:
     def __init__(self, name, effect, bonus,lvl):
