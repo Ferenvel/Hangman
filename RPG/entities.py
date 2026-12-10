@@ -71,6 +71,7 @@ class Monster:
 
 slime=  Monster(name="Slime", lvl=1, health=30, dmg=15, defense=3, speed=5)
 goblin=  Monster(name="Goblin", lvl=5, health=50, dmg=25, defense=10, speed=10)
+slime=  Monster("Slime", 1, 30, 15, 3, 5)
 
 
 class Potion:
