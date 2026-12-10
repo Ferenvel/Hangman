@@ -112,6 +112,9 @@ class Armor:
         self.lvl= lvl
 
     def wearing_armor(self):
+        if self.equipped:
+            return
+        
         if self.lvl > player.lvl:
             player.defense -= self.debuff
         elif self.effect == "magic":
@@ -119,9 +122,23 @@ class Armor:
         elif self.effect == "defense":
             player.defense += self.bonus
 
-robe=Armor("Magic Robe", "magic", "none", 5, 0)
-chain=Armor("Chain Mail Armor ", "defense", 2, 5, 3)
-plate=Armor("Full Plate Armor ", "defense", 5, 10, 5)
+        self.equipped = True
+
+    def take_off(self):
+        if not self.equipped:
+            return
+        if self.lvl > player.lvl:
+                player.defense += self.debuff
+        elif self.effect == "magic":
+            player.mana -= self.bonus
+        elif self.effect == "defense":
+            player.defense -= self.bonus
+
+        self.equipped = False
+        
+robe=Armor("Magic Robe", "magic", 0, 5, 0)
+chain=Armor("Chain Mail Armor", "defense", 2, 5, 3)
+plate=Armor("Full Plate Armor", "defense", 5, 10, 5)
 
 class Battlelog:
     def __init__(self, pname, player, enemy):
