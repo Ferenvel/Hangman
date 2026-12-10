@@ -11,9 +11,11 @@ def get_enemy():
 def divider():
     print("====================================")
 
+
+
 def round(pname, player, enemy, log):
-    aod = input("Would you like to Attack or Defend? (A / D): ").upper()
-    if aod == "A":
+    choice = input("Would you like to Attack(A), Use Item(S) or Defend(D)?: ").upper()
+    if choice == "A":
         print(f"{pname} chose to attack.")
         divider()
         if player.speed > enemy.speed:
@@ -52,7 +54,7 @@ def round(pname, player, enemy, log):
                 log("pattack")
                 divider()
                 player.attack(enemy)               
-    elif aod == "D":
+    elif choice == "D":
         print(f"{pname} chose to defend.")
         divider()
         if player.speed > enemy.speed:
@@ -88,6 +90,12 @@ def round(pname, player, enemy, log):
                 player.increase_defense()
                 log("pdef")
                 divider()
+    elif choice == "S":
+        print("Which item would you like to use?\nEnter first word.")
+        item = input(f"{player.inventory} ").lower()
+        print(f"{pname} used {item.name}!")
+        player.use_item(item)
+        log("phealth")
         
         
 def main():

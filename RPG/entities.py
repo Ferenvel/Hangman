@@ -10,7 +10,13 @@ class Player:
         self.damage = magic_dmg
         self.defense = defense
         self.speed = speed
-        self.inventory = {}    
+        self.inventory = {"Health Potion": 0,
+                          "Strength Potion": 0,
+                          "Defense Potion": 0, 
+                          "Speed Potion": 0, 
+                          "Magic Robe": 0, 
+                          "Chainmail Armor": 0, 
+                          "Full Plate Armor": 0}    
 
     def attack(self, entity):
         if self.mana > 0:
@@ -139,7 +145,7 @@ class Armor:
         self.equipped = False
         
 robe=Armor("Magic Robe", "magic", 0, 5, 0)
-chain=Armor("Chain Mail Armor", "defense", 2, 5, 3)
+chain=Armor("Chainmail Armor", "defense", 2, 5, 3)
 plate=Armor("Full Plate Armor", "defense", 5, 10, 5)
 
 class Battlelog:
