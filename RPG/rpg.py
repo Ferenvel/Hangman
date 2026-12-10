@@ -11,32 +11,7 @@ def get_enemy():
 def divider():
     print("====================================")
 
-def log(pname, player, enemy, ename, action):
-    if action == "pspeed":
-        print(f"{pname}'s speed is greater!")
-    elif action == "espeed":
-        print(f"{ename}'s speed is greater!")
-    elif action == "pattack":
-        print(f"{pname} attacks!")
-    elif action == "eattack":
-        print(f"{ename} attacks!")
-    elif action == "phealth":
-        print(f"{pname}'s Health: {player.health}")
-    elif action == "ehealth":
-        print(f"{ename}'s Health: {enemy.health}")
-    elif action == "pdefup":
-        print(f"{pname}'s Defense increases!")
-    elif action == "edefup":
-        print(f"{ename}'s Defense increases!")
-    elif action == "pdef":
-        print(f"{pname}'s Defense: {player.defense}")
-    elif action == "edef":
-        print(f"{ename}'s Defense: {enemy.defense}")
-    
-
-
-
-def round(pname, player, enemy, ename):
+def round(pname, player, enemy, log):
     aod = input("Would you like to Attack or Defend? (A / D): ").upper()
     if aod == "A":
         print(f"{pname} chose to attack.")
@@ -122,13 +97,13 @@ def main():
             break
     player = entities.player
     enemy = get_enemy()
-    ename = enemy.name
+    log = entities.Battlelog(pname, player, enemy)
 
     while True:
         if player.health <= 0:
             print("GAME OVER!")
             break
-        round(pname, player, enemy, ename)
+        round(pname, player, enemy, log)
         if enemy.health <= 0:
             print("ENEMY DEFEATED - YOU WIN!")
             break

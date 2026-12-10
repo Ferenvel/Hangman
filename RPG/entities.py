@@ -21,7 +21,7 @@ class Player:
         self.defense += 2
 
     def increase_attack(self):
-        self.attack += 1
+        self.damage += 1
 
     def regen_mana(self):
         if self.mana < self.max_mana:
@@ -79,7 +79,7 @@ class Potion:
         self.power= power
         self.uses= uses
 
-    def potion_used (self):
+    def use(self):
         if self.uses <=0:
             print (f"Sorry, you don't have enough of {self.name}")
             return
@@ -107,3 +107,41 @@ class Armor:
         self.effect= effect
         self.bonus= bonus
         self.lvl= lvl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Battlelog:
+    def __init__(self, pname, player, enemy):
+        self.pname = pname
+        self.player = player
+        self.enemy = enemy
+        self.ename = enemy.name
+
+    def __call__(self, action):
+        messages = {
+            "pspeed": f"{self.pname}'s speed is greater!",
+            "espeed": f"{self.ename}'s speed is greater!",
+            "pattack": f"{self.pname} attacks!",
+            "eattack": f"{self.ename} attacks!",
+            "phealth": f"{self.pname}'s Health: {self.player.health}",
+            "ehealth": f"{self.ename}'s Health: {self.enemy.health}",
+            "pdefup": f"{self.pname}'s Defense increases!",
+            "edefup": f"{self.ename}'s Defense increases!",
+            "pdef": f"{self.pname}'s Defense: {self.player.defense}",
+            "edef": f"{self.ename}'s Defense: {self.enemy.defense}",
+        }
+        if action in messages:
+            print(messages[action])
