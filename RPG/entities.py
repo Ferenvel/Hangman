@@ -46,7 +46,7 @@ class Player:
             print(f"{item} not in {self.name}'s inventory")
             return -1
                 
-player = Player(name = "", lvl=1, health=100, max_mana=10, magic_dmg=15, defense=5, speed=7)
+player = Player(name = "", lvl=1,exp=0, health=100, max_mana=10, magic_dmg=15, defense=5, speed=7)
 
 
 class Monster:
@@ -71,8 +71,8 @@ class Monster:
     def increase_attack(self):
         self.damage += 1
 
-slime=  Monster(name="Slime", lvl=1, health=30, dmg=15, defense=3, speed=5)
-goblin=  Monster(name="Goblin", lvl=5, health=50, dmg=25, defense=10, speed=10)
+slime=  Monster(name="Slime", lvl=1,exp=5, health=30, dmg=15, defense=3, speed=5)
+goblin=  Monster(name="Goblin", lvl=5,exp=10, health=50, dmg=25, defense=10, speed=10)
 
 
 class Potion:
