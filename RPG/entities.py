@@ -69,6 +69,7 @@ class Monster:
 
 
 slime=  Monster(name="Slime", lvl=1, health=30, dmg=15, defense=3, speed=5)
+goblin=  Monster(name="Goblin", lvl=5, health=50, dmg=25, defense=10, speed=10)
 
 
 class Potion:
@@ -94,7 +95,14 @@ class Potion:
             
         self.uses -= 1
 
-health_pot= Potion("Health Potion", "health", 5, 1)
-strength_pot= Potion("Strength Potion", "strength",5,1)
-defense_pot= Potion("Defense Potion", "defense",5,1)
-speed_pot= Potion("Speed Potion", "speed",5,1)
+health_pot= Potion("Health Potion", "health", 35, 1)
+strength_pot= Potion("Strength Potion", "strength",10,1)
+defense_pot= Potion("Defense Potion", "defense",10,1)
+speed_pot= Potion("Speed Potion", "speed",10,1)
+
+class Armor:
+    def __init__(self, name, effect, bonus,lvl):
+        self.name = name
+        self.effect= effect
+        self.bonus= bonus
+        self.lvl= lvl
