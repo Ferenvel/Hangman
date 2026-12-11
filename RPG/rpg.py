@@ -1,5 +1,6 @@
 import entities
 import random
+import
 
 def enemy_decision():
     return random.randint(1,2)
